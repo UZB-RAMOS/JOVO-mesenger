@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+*.log
+.DS_Store
+apps/api/src/generated/
+/uploads/
+.pnpm-store/
+.data/
+playwright-report/
+test-results/
+
+# TypeScript incremental build cache
+*.tsbuildinfo

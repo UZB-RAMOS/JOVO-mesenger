@@ -1,0 +1,568 @@
+/* =============================================================================
+   JOVO — M37 media yaratish va tahrirlash qatlami
+   -----------------------------------------------------------------------------
+   Ovozli xabar, doira video, rasm/video tahrirchisi, spoiler media,
+   o'z-o'zini o'chiradigan media, pleyer (tezlik va alohida oyna), GIF.
+   Ranglar styles.css va telegram-theme.css tokenlaridan olinadi.
+   ============================================================================= */
+
+/* ---------- 1. Ovozli xabar: yozish ------------------------------------- */
+
+.voice-recorder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-height: 40px;
+  padding: 0 4px;
+}
+
+.voice-recorder.error { color: #e2544b; font-size: 13px; }
+
+.voice-recorder button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.voice-recorder .voice-send { background: var(--accent); color: #fff; }
+.voice-recorder .voice-cancel:hover { color: #e2544b; }
+
+.voice-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e2544b;
+  animation: voice-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes voice-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+.voice-elapsed { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--text); }
+
+.voice-live {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  height: 26px;
+}
+
+.voice-live i {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: .8;
+}
+
+/* ---------- 2. Ovozli xabar: tinglash ----------------------------------- */
+
+.attachment-voice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 240px;
+  padding: 4px 2px;
+}
+
+.attachment-voice .voice-play {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.voice-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  height: 28px;
+  cursor: pointer;
+}
+
+.voice-wave i {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .35;
+}
+
+.voice-wave i.played { opacity: 1; }
+
+.voice-time { font-size: 12px; font-variant-numeric: tabular-nums; opacity: .75; }
+
+.voice-speed {
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  padding: 1px 6px;
+  font-size: 11px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- 3. Video pleyer: tezlik, alohida oyna, doira ---------------- */
+
+.attachment-video { position: relative; max-width: 320px; }
+
+.attachment-video video {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  border-radius: 12px;
+  background: #000;
+  cursor: pointer;
+}
+
+.attachment-video.round { width: 220px; }
+
+.attachment-video.round video {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.video-controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.video-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 8px;
+  padding: 3px 7px;
+  background: rgba(127, 127, 127, .18);
+  color: inherit;
+  cursor: pointer;
+}
+
+.video-duration { font-variant-numeric: tabular-nums; opacity: .75; }
+
+.video-flag {
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: rgba(127, 127, 127, .18);
+  font-size: 11px;
+  opacity: .85;
+}
+
+.speed-menu {
+  position: absolute;
+  bottom: 28px;
+  right: 34px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  z-index: 5;
+}
+
+.speed-menu button { border-radius: 0; background: transparent; padding: 6px 14px; }
+.speed-menu button.active { background: var(--accent-soft); }
+
+/* ---------- 4. GIF ------------------------------------------------------- */
+
+.attachment-animation { position: relative; max-width: 300px; }
+
+.attachment-animation img,
+.attachment-animation video {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.gif-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+/* ---------- 5. Spoiler va o'z-o'zini o'chiradigan media ----------------- */
+
+.attachment-wrap { position: relative; }
+
+.attachment-spoiler {
+  position: relative;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.spoiler-blur { display: block; filter: blur(18px) saturate(.7); pointer-events: none; }
+
+.spoiler-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, .22);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.attachment-sealed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  border: 1px dashed currentColor;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.attachment-sealed span { font-weight: 600; font-size: 13px; }
+.attachment-sealed small { opacity: .7; font-size: 11px; }
+
+.attachment-destroyed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: rgba(127, 127, 127, .14);
+  font-size: 12px;
+  opacity: .8;
+}
+
+.destruct-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.destruct-bar button {
+  border: 0;
+  border-radius: 8px;
+  padding: 2px 8px;
+  background: rgba(127, 127, 127, .2);
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- 6. Composer: kutayotgan biriktirmalar ----------------------- */
+
+.pending-attachment { position: relative; }
+.pending-attachment img.blurred { filter: blur(6px); }
+.pending-name small { display: block; font-size: 10px; opacity: .65; }
+
+.pending-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.pending-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pending-menu button:hover { background: var(--panel-soft); }
+.pending-menu button.active { background: var(--accent-soft); font-weight: 600; }
+
+.pending-menu-label {
+  padding: 6px 10px 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  opacity: .6;
+}
+
+.caption-above-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 6px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.message-text.caption-above { margin: 0 0 6px; }
+
+.send-button.mic { background: transparent; color: var(--muted); }
+.send-button.mic:hover { color: var(--accent); }
+
+/* ---------- 7. Drag and drop -------------------------------------------- */
+
+.message-scroll.drag-over { outline: 2px dashed var(--accent); outline-offset: -8px; }
+
+.drop-hint {
+  position: sticky;
+  top: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 8px;
+  width: max-content;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+}
+
+/* ---------- 8. Modallar: tahrirchilar va doira video -------------------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .55);
+}
+
+.photo-editor,
+.video-editor,
+.round-recorder {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(680px, 96vw);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 16px 18px 18px;
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.photo-editor header,
+.video-editor header,
+.round-recorder header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.photo-editor header button,
+.video-editor header button,
+.round-recorder header button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.editor-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  max-height: 52vh;
+  border-radius: 12px;
+  background: var(--panel-soft);
+  overflow: hidden;
+}
+
+.editor-canvas { max-width: 100%; max-height: 52vh; touch-action: none; }
+.editor-canvas.tool-draw { cursor: crosshair; }
+.editor-canvas.tool-crop { cursor: cell; }
+
+.editor-crop-box {
+  position: absolute;
+  border: 2px solid var(--accent);
+  background: rgba(51, 144, 236, .16);
+  pointer-events: none;
+}
+
+.editor-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.editor-tools > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.editor-tools > button.active { border-color: var(--accent); background: var(--accent-soft); }
+.editor-tools > button:disabled { opacity: .45; cursor: not-allowed; }
+
+.editor-colors { display: inline-flex; gap: 6px; }
+
+.editor-colors button {
+  width: 22px;
+  height: 22px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.editor-colors button.active { border-color: var(--accent); }
+
+.editor-apply {
+  border: 0;
+  border-radius: 10px;
+  padding: 7px 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.editor-quality { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.editor-quality label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+.editor-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.editor-error { margin: 0; font-size: 13px; color: #e2544b; }
+
+.photo-editor footer,
+.video-editor footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.photo-editor footer button,
+.video-editor footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.photo-editor footer .ghost,
+.video-editor footer .ghost { background: var(--panel-soft); color: var(--text); }
+.photo-editor footer .primary,
+.video-editor footer .primary { background: var(--accent); color: #fff; }
+.photo-editor footer .primary:disabled { opacity: .5; cursor: not-allowed; }
+
+.video-editor video { width: 100%; max-height: 46vh; border-radius: 12px; background: #000; }
+
+.trim-row { display: grid; gap: 10px; }
+.trim-row label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.trim-row input[type="range"] { width: 100%; }
+
+.cover-thumb { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; }
+
+/* Doira video yozuvchi */
+.round-recorder { width: min(420px, 94vw); align-items: center; }
+.round-recorder header { width: 100%; }
+
+.round-frame {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+}
+
+.round-frame video { width: 100%; height: 100%; object-fit: cover; }
+
+.round-ring {
+  position: absolute;
+  inset: 0;
+  border: 4px solid #e2544b;
+  border-radius: 50%;
+  animation: voice-pulse 1.2s ease-in-out infinite;
+}
+
+.round-meta { margin: 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.round-actions { display: flex; gap: 10px; }
+
+.round-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 14px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.round-actions .round-record,
+.round-actions .round-send { border-color: transparent; background: var(--accent); color: #fff; }
+.round-actions .round-stop { border-color: #e2544b; color: #e2544b; }
+.round-error { margin: 0; font-size: 13px; color: #e2544b; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-dot,
+  .round-ring { animation: none; }
+}

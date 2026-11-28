@@ -1,0 +1,9 @@
+# Confidential: user-specific settings, sessions, raw captures (section 8.4)
+_PRIVATE/
+REPORTS/
+
+# Superseded versions kept on disk by H9 (never deleted), but NOT tracked:
+# every assemble_final / generate_limits run drops a timestamped copy of the
+# 25 FINAL documents here, so the folder grows by ~25 files per module.
+# The current versions are tracked; these copies are reproducible from them.
+_ARCHIVE/

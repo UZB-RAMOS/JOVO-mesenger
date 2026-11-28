@@ -1,0 +1,400 @@
+/* =============================================================================
+   JOVO — Telegram Desktop ko'rinishidagi mavzu qatlami
+   -----------------------------------------------------------------------------
+   Manba: Telegram Desktop 7.4.6 x64 (Windows, Night Mode) oynasining ekran
+   tasviridan piksel namunasi olindi — 2026-11-25. O'lchangan qiymatlar:
+
+     panel (header, yon panel, composer, modal) .... #17212A  -> #17212B
+     chat fon / papka reyki ........................ #0E151F  -> #0E1621
+     kiruvchi xabar pufagi ......................... #172532  -> #182533
+     chiquvchi pufak / tanlangan chat qatori ....... #2B5176  -> #2B5278
+     to'ldirilgan tugma ............................ #2F6EA4
+     yoqilgan toggle ............................... #5488BA
+     ko'k urg'u / hisoblagich ...................... #54B1F6
+
+   (O'ng ustun: JPEG siqilishidan kelgan ±2 og'ishni hisobga olib yaxlitlangan
+   qiymat. Ikkalasi ham shu yerda qoldirildi — tekshirish mumkin bo'lsin.)
+
+   MUHIM: bu fayl faqat RANG, O'LCHAM va MAKETni takrorlaydi. Telegram logosi,
+   nomi, ikonkalari va boshqa brend materiallari ishlatilmaydi — JOVO o'z
+   brendida qoladi.
+   ============================================================================= */
+
+/* ---------- 1. Tokenlar --------------------------------------------------- */
+
+:root {
+  /* Kunduzgi (Telegram Day'ga yaqinlashtirilgan — o'lchanmagan, taxminiy) */
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-soft: #f1f3f5;
+  --text: #000000;
+  --muted: #707579;
+  --line: #e4e7ea;
+  --accent: #3390ec;
+  --accent-2: #4fa3f0;
+  --accent-soft: rgba(51, 144, 236, .12);
+  --bubble-in: #ffffff;
+  --bubble-out: #eeffde;
+  --shadow: 0 6px 24px rgba(16, 35, 47, .14);
+
+  --tg-chat-bg: #d9e4ec;
+  --tg-button: #3390ec;
+  --tg-toggle: #3390ec;
+  --tg-active-row: #3390ec;
+  --tg-active-row-fg: #ffffff;
+  --tg-meta: rgba(0, 0, 0, .38);
+  --tg-meta-out: #4fae4e;
+  --tg-hover: rgba(0, 0, 0, .04);
+  --tg-divider: rgba(0, 0, 0, .07);
+  --tg-pill: rgba(0, 0, 0, .3);
+  --tg-scroll: rgba(0, 0, 0, .22);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1621;          /* o'lchandi: #0E151F */
+  --panel: #17212b;       /* o'lchandi: #17212A */
+  --panel-soft: #202b36;
+  --text: #ffffff;
+  --muted: #7d8b99;
+  --line: rgba(255, 255, 255, .08);
+  --accent: #54b1f6;      /* o'lchandi: #54B1F6 (hisoblagich) */
+  --accent-2: #6ec1ff;
+  --accent-soft: rgba(84, 177, 246, .14);
+  --bubble-in: #182533;   /* o'lchandi: #172532 */
+  --bubble-out: #2b5278;  /* o'lchandi: #2B5176 */
+  --shadow: 0 10px 34px rgba(0, 0, 0, .46);
+
+  --tg-chat-bg: #0e1621;
+  --tg-button: #2f6ea4;   /* o'lchandi: #2F6EA4 */
+  --tg-toggle: #5488ba;   /* o'lchandi: #5488BA */
+  --tg-active-row: #2b5278;
+  --tg-active-row-fg: #ffffff;
+  --tg-meta: rgba(255, 255, 255, .42);
+  --tg-meta-out: rgba(255, 255, 255, .56);
+  --tg-hover: rgba(255, 255, 255, .05);
+  --tg-divider: rgba(255, 255, 255, .07);
+  --tg-pill: rgba(0, 0, 0, .42);
+  --tg-scroll: rgba(255, 255, 255, .18);
+}
+
+:root { font-family: -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", sans-serif; }
+body { background: var(--bg); color: var(--text); }
+
+/* ---------- 2. Umumiy qobiq ---------------------------------------------- */
+
+.messenger-shell {
+  grid-template-columns: 360px minmax(0, 1fr);
+  background: var(--bg);
+}
+.messenger-shell.info-open { grid-template-columns: 360px minmax(0, 1fr) 340px; }
+
+/* ---------- 3. Yon panel (chat ro'yxati) ---------------------------------- */
+
+.chat-sidebar {
+  position: relative;
+  background: var(--panel);
+  border-right: 1px solid var(--tg-divider);
+  box-shadow: none;
+}
+
+/* Telegram'dagidek: tepada ☰ + qidiruv maydoni bitta qatorda */
+.sidebar-header {
+  min-height: 56px;
+  padding: 0 8px;
+  gap: 2px;
+  border-bottom: 0;
+}
+.sidebar-brand { display: none; }
+.sidebar-header > .header-icon:last-child { margin-left: auto; }
+
+.chat-sidebar > .search-box {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  left: 48px;
+  right: 48px;
+  width: auto;
+  height: 40px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--panel-soft);
+  color: var(--muted);
+}
+.chat-sidebar > .search-box:focus-within {
+  border: 0;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  background: var(--panel-soft);
+}
+.chat-sidebar > .search-box input { font-size: 14px; }
+.search-hint { display: none; }
+
+.header-icon { width: 40px; height: 40px; border-radius: 50%; color: var(--muted); }
+.header-icon:hover { color: var(--text); background: var(--tg-hover); }
+
+/* Papka tablari */
+.filter-row {
+  padding: 0 4px;
+  gap: 0;
+  border-bottom: 1px solid var(--tg-divider);
+}
+.filter-row button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.filter-row button:hover { color: var(--text); background: transparent; }
+.filter-row button.active { color: var(--accent); background: transparent; }
+.filter-row button.active::after {
+  content: '';
+  position: absolute;
+  left: 10px; right: 10px; bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+}
+.filter-row button span {
+  min-width: 18px; height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--tg-hover);
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+.filter-row button.active span { background: var(--accent-soft); }
+
+/* Chat qatorlari */
+.chat-list { padding: 0; }
+.chat-item {
+  min-height: 68px;
+  gap: 11px;
+  padding: 7px 8px;
+  border-radius: 0;
+  transition: background .12s;
+}
+.chat-item:hover { background: var(--tg-hover); }
+.chat-item.active { color: var(--tg-active-row-fg); background: var(--tg-active-row); }
+.chat-item.active .chat-line time { color: rgba(255, 255, 255, .7); }
+.chat-item.active .chat-line.preview > span { color: rgba(255, 255, 255, .78); }
+.chat-item.active .chat-line.preview b { color: var(--tg-active-row); background: #fff; }
+.chat-copy { gap: 3px; }
+.chat-line strong { max-width: 210px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.chat-line time { font-size: 12px; color: var(--muted); }
+.chat-line.preview > span { font-size: 13px; line-height: 1.3; }
+.chat-line.preview b {
+  min-width: 22px; height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.avatar-md { width: 54px; height: 54px; font-size: 18px; font-weight: 500; }
+
+.connection-state {
+  min-height: 30px;
+  border-top: 1px solid var(--tg-divider);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Chap drawer */
+.side-drawer { background: var(--panel); }
+.side-drawer header { background: var(--panel-soft); color: var(--text); }
+.side-drawer header span { color: var(--muted); opacity: 1; }
+.side-drawer > button:not(.header-icon) { border-radius: 0; font-size: 15px; gap: 22px; min-height: 44px; }
+.side-drawer > button:not(.header-icon):hover { background: var(--tg-hover); }
+.drawer-separator { background: var(--tg-divider); }
+
+/* ---------- 4. Suhbat maydoni -------------------------------------------- */
+
+.conversation { background-color: var(--tg-chat-bg); background-image: none; }
+:root[data-theme="dark"] .conversation {
+  background-color: var(--tg-chat-bg);
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(255, 255, 255, .018) 1.2px, transparent 1.3px),
+    radial-gradient(circle at 36px 36px, rgba(255, 255, 255, .014) 1.1px, transparent 1.2px);
+  background-size: 48px 48px;
+}
+
+.conversation-header {
+  min-height: 56px;
+  padding: 0 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--tg-divider);
+  box-shadow: none;
+}
+.conversation-header .avatar-md { width: 42px; height: 42px; font-size: 15px; }
+.conversation-person strong { font-size: 15px; font-weight: 600; }
+.conversation-person span { color: var(--muted); font-size: 13px; }
+.profile-trigger:hover { background: var(--tg-hover); }
+
+.message-scroll { padding: 12px clamp(14px, 7vw, 120px); }
+
+.date-divider { margin: 14px 0; }
+.date-divider span {
+  padding: 4px 11px;
+  border-radius: 14px;
+  background: var(--tg-pill);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+.message-row { margin: 2px 0; }
+.message-bubble {
+  max-width: min(520px, 72%);
+  padding: 6px 10px 7px;
+  border: 0;
+  border-radius: 12px 12px 12px 4px;
+  background: var(--bubble-in);
+  color: var(--text);
+  box-shadow: none;
+}
+.mine .message-bubble {
+  border-radius: 12px 12px 4px 12px;
+  background: var(--bubble-out);
+  color: var(--text);
+  box-shadow: none;
+}
+:root[data-theme="dark"] .mine .message-bubble { color: #fff; background: var(--bubble-out); }
+.message-bubble p { font-size: 14px; line-height: 1.37; }
+.message-meta { color: var(--tg-meta); font-size: 11px; }
+.mine .message-meta { color: var(--tg-meta-out); }
+:root[data-theme="dark"] .mine .message-meta { color: rgba(255, 255, 255, .56); }
+.message-author { color: var(--accent); font-size: 13px; font-weight: 600; }
+.typing-bubble { background: var(--bubble-in); box-shadow: none; }
+
+.conversation-empty p { background: var(--tg-pill); }
+
+/* ---------- 5. Xabar yozish paneli --------------------------------------- */
+
+.composer {
+  gap: 2px;
+  padding: 6px clamp(10px, 7vw, 120px);
+  background: var(--panel);
+  border-top: 1px solid var(--tg-divider);
+}
+.composer-box {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* Telegram tartibi: 📎 chapda, matn maydoni, keyin format va emoji o'ngda */
+.composer-box > button[aria-label="Fayl biriktirish"] { order: 1; }
+.composer-box > textarea { order: 2; }
+.composer-box > button[aria-label="Matn formati"] { order: 3; }
+.composer-box > .composer-icon:first-child { order: 4; }
+.composer-box > .format-bar, .composer-box > .emoji-picker { order: 5; }
+.composer textarea {
+  min-height: 42px;
+  padding: 11px 8px;
+  font-size: 15px;
+  background: transparent;
+}
+.composer-icon { width: 42px; height: 42px; color: var(--muted); }
+.composer-icon:hover { color: var(--accent); background: transparent; }
+.send-button {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  color: var(--accent) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.send-button:hover { background: var(--tg-hover) !important; }
+.composer-context { background: var(--panel-soft); border-radius: 8px; }
+.emoji-picker { border: 1px solid var(--tg-divider); border-radius: 12px; background: var(--panel); }
+.emoji-picker button:hover { background: var(--tg-hover); }
+.format-bar { border: 1px solid var(--tg-divider); border-radius: 10px; background: var(--panel); }
+
+/* ---------- 6. O'ng ma'lumot paneli --------------------------------------- */
+
+.info-pane { background: var(--panel); border-left: 1px solid var(--tg-divider); }
+.info-pane > header { min-height: 56px; border-bottom: 1px solid var(--tg-divider); }
+.info-profile { border-bottom: 1px solid var(--tg-divider); }
+.info-profile h2 { font-size: 20px; font-weight: 600; }
+.info-profile span { color: var(--muted); font-size: 13px; }
+.info-actions { border-bottom: 1px solid var(--tg-divider); }
+.info-actions button { border-radius: 8px; font-size: 11px; }
+.info-actions button:hover { background: var(--tg-hover); }
+.member-row:hover { background: var(--tg-hover); }
+
+.pinned-bar { background: var(--panel); border-bottom: 1px solid var(--tg-divider); }
+.pinned-bar:hover { background: var(--tg-hover); }
+.channel-readonly { background: var(--panel); border-top: 1px solid var(--tg-divider); }
+
+/* ---------- 7. Tugmalar, toggle, skrollbar -------------------------------- */
+
+.primary-button {
+  height: 48px;
+  border-radius: 8px;
+  background: var(--tg-button);
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.primary-button:hover { transform: none; background: var(--accent); box-shadow: none; }
+.round-button.accent { background: var(--tg-button); box-shadow: none; }
+.switch.on { background: var(--tg-toggle); }
+.chip { background: var(--tg-button); border-radius: 8px; }
+.link-button { color: var(--accent); }
+
+* { scrollbar-width: thin; scrollbar-color: var(--tg-scroll) transparent; }
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-thumb { border-radius: 3px; background: var(--tg-scroll); }
+*::-webkit-scrollbar-track { background: transparent; }
+
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ---------- 8. Kirish sahifasi -------------------------------------------- */
+
+.auth-page {
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  background: var(--bg);
+}
+.auth-story { display: none; }
+.auth-panel { width: 100%; background: transparent; place-items: center; }
+.auth-card {
+  width: min(100%, 400px);
+  padding: 30px 28px;
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.mobile-brand { display: flex; justify-content: center; margin-bottom: 18px; }
+.auth-card h2 { font-size: 24px; font-weight: 600; letter-spacing: -.01em; text-align: center; }
+.auth-card .muted { text-align: center; font-size: 14px; }
+.field > div { height: 48px; border-radius: 8px; border-color: var(--line); background: var(--panel-soft); }
+.field > div:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.auth-method-tabs { border-radius: 8px; background: var(--panel-soft); border-color: var(--line); }
+.auth-method-tabs button.active { background: var(--panel); color: var(--accent); box-shadow: none; }
+.splash { background: var(--bg); }
+:root[data-theme="dark"] .splash { background: var(--bg); }
+
+/* ---------- 9. Kichik ekranlar -------------------------------------------- */
+
+@media (max-width: 1120px) {
+  .messenger-shell, .messenger-shell.info-open { grid-template-columns: 320px minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .messenger-shell, .messenger-shell.info-open { grid-template-columns: 1fr; }
+  .chat-sidebar > .search-box { left: 46px; right: 46px; }
+  .message-bubble { max-width: 84%; }
+  .composer { padding: 6px 6px max(6px, env(safe-area-inset-bottom)); }
+}
